@@ -12,7 +12,7 @@
 :root{
   --bg:#F6F4EF;--surface:#FFFFFF;--surface2:#EFEBE3;
   --text:#1D1B16;--muted:#6B665A;--border:#E4DFD3;
-  --cyber:#0096C7;--church:#2F4D2E;--linkedin:#0A66C2;--cv:#6B665A;
+  --cyber:#0096C7;--intel:#C9A227;--church:#2F4D2E;--linkedin:#0A66C2;--cv:#6B665A;
   --radius:16px;
 }
 [data-theme="dark"]{
@@ -41,12 +41,13 @@ nav a:hover{color:var(--text);}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:8px 0 28px;}
-.card{grid-column:span 4;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;}
+.card{grid-column:span 3;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07);}
 .card .bar{position:absolute;top:0;left:0;right:0;height:4px;}
 .card.cyber .bar{background:var(--cyber);}
 .card.church .bar{background:var(--church);}
 .card.linkedin .bar{background:var(--linkedin);}
+.card.intel .bar{background:var(--intel);}
 .card .icon{font-size:28px;margin-bottom:14px;display:block;}
 .card h2{font-family:'Source Serif 4',serif;font-weight:600;font-size:22px;margin-bottom:8px;}
 .card p{color:var(--muted);font-size:14px;margin-bottom:18px;}
@@ -72,6 +73,7 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
   <span class="brand"><span class="dot"></span>Peter Cox</span>
   <nav>
     <a href="https://cyber.peterjaycox.com">Cyber</a>
+    <a href="https://intel.peterjaycox.com">Intel</a>
     <a href="http://church.peterjaycox.com:8042">Church</a>
     <a href="https://www.linkedin.com/in/peter-cox-35b990213/">LinkedIn</a>
     <a href="https://cv.peterjaycox.com">CV</a>
@@ -83,7 +85,7 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
   <header class="hero">
     <div class="kicker">Peter Cox · Sydney</div>
     <h1>Intelligence, faith, and the work in between.</h1>
-    <p>A single front door to my cyber work, my church notes, and my professional profile.</p>
+    <p>A single front door to my intelligence work, my church notes, and my professional profile.</p>
   </header>
 
   <div class="grid">
@@ -93,6 +95,13 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
       <h2>Cyber Digest</h2>
       <p>Independent security intelligence — a daily digest, searchable story database, and threat ratings.</p>
       <a class="go" href="https://cyber.peterjaycox.com">Open the digest →</a>
+    </div>
+    <div class="card intel">
+      <span class="bar"></span>
+      <span class="icon">🧠</span>
+      <h2>Intel Wiki</h2>
+      <p>Intelligence analysis tradecraft — analytic frameworks, estimative language, and method.</p>
+      <a class="go" href="https://intel.peterjaycox.com">Open the wiki →</a>
     </div>
     <div class="card church">
       <span class="bar"></span>
