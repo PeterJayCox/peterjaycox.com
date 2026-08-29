@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter Cox — Hub</title>
+<meta name="description" content="A single front door to Peter Cox's work and world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EF;--surface:#FFFFFF;--surface2:#EFEBE3;
+  --text:#1D1B16;--muted:#6B665A;--border:#E4DFD3;
+  --cyber:#0096C7;--church:#2F4D2E;--linkedin:#0A66C2;--cv:#6B665A;
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#191813;--surface:#211F19;--surface2:#2A2821;
+  --text:#ECE8DD;--muted:#A39C8D;--border:#3A372E;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Source Serif 4',serif;font-weight:600;font-size:18px;}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--cyber);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyber) 22%,transparent);}
+nav{display:flex;gap:22px;font-size:14px;color:var(--muted);}
+nav a{color:var(--muted);text-decoration:none;transition:color .15s;}
+nav a:hover{color:var(--text);}
+.theme-toggle{cursor:pointer;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);background:var(--surface);}
+
+/* hero */
+.hero{text-align:center;padding:64px 0 40px;}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyber);margin-bottom:14px;}
+.hero h1{font-family:'Source Serif 4',serif;font-weight:600;font-size:40px;line-height:1.15;max-width:640px;margin:0 auto 14px;}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto;font-size:16px;}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:8px 0 28px;}
+.card{grid-column:span 4;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07);}
+.card .bar{position:absolute;top:0;left:0;right:0;height:4px;}
+.card.cyber .bar{background:var(--cyber);}
+.card.church .bar{background:var(--church);}
+.card.linkedin .bar{background:var(--linkedin);}
+.card .icon{font-size:28px;margin-bottom:14px;display:block;}
+.card h2{font-family:'Source Serif 4',serif;font-weight:600;font-size:22px;margin-bottom:8px;}
+.card p{color:var(--muted);font-size:14px;margin-bottom:18px;}
+.card a.go{display:inline-block;font-size:14px;font-weight:500;color:var(--cyber);text-decoration:none;}
+.card a.go:hover{text-decoration:underline;}
+.card .tag{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:3px 9px;display:inline-block;margin-top:12px;}
+
+/* CV strip */
+.cvstrip{grid-column:span 12;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+.cvstrip .l{display:flex;align-items:center;gap:16px;}
+.cvstrip .icon{font-size:26px;}
+.cvstrip h2{font-family:'Source Serif 4',serif;font-weight:600;font-size:18px;}
+.cvstrip p{color:var(--muted);font-size:14px;}
+.cvstrip a.go{font-size:14px;font-weight:500;color:var(--cv);text-decoration:none;white-space:nowrap;}
+.cvstrip .badge{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--border);border-radius:999px;padding:4px 10px;}
+
+footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border);}
+footer .note{font-size:12px;margin-top:6px;opacity:.8;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>Peter Cox</span>
+  <nav>
+    <a href="https://cyber.peterjaycox.com">Cyber</a>
+    <a href="http://church.peterjaycox.com:8042">Church</a>
+    <a href="https://www.linkedin.com/in/peter-cox-35b990213/">LinkedIn</a>
+    <a href="https://cv.peterjaycox.com">CV</a>
+  </nav>
+  <span class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️</span>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Peter Cox · Sydney</div>
+    <h1>Intelligence, faith, and the work in between.</h1>
+    <p>A single front door to my cyber work, my church notes, and my professional profile.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card cyber">
+      <span class="bar"></span>
+      <span class="icon">🛡️</span>
+      <h2>Cyber Digest</h2>
+      <p>Independent security intelligence — a daily digest, searchable story database, and threat ratings.</p>
+      <a class="go" href="https://cyber.peterjaycox.com">Open the digest →</a>
+    </div>
+    <div class="card church">
+      <span class="bar"></span>
+      <span class="icon">⛪</span>
+      <h2>Church Notes</h2>
+      <p>Sermon notes, Bible study and theology — St James Turramurra &amp; Port Macquarie Baptist.</p>
+      <a class="go" href="http://church.peterjaycox.com:8042">Open church notes →</a>
+      <span class="tag">local · home network only</span>
+    </div>
+    <div class="card linkedin">
+      <span class="bar"></span>
+      <span class="icon">💼</span>
+      <h2>LinkedIn</h2>
+      <p>Professional profile — intelligence leadership and cybersecurity advisory.</p>
+      <a class="go" href="https://www.linkedin.com/in/peter-cox-35b990213/">View profile →</a>
+    </div>
+
+    <div class="cvstrip">
+      <div class="l">
+        <span class="icon">📄</span>
+        <div>
+          <h2>CV</h2>
+          <p>A single-page curriculum vitae — intelligence manager, CyberCX.</p>
+        </div>
+      </div>
+      <a class="go" href="https://cv.peterjaycox.com">Read CV →</a>
+      <span class="badge">⌨ blocked from search crawlers</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Peter Cox · Sydney</div>
+  <div class="note">Church Notes is local-only and unreachable outside the home network.</div>
+</footer>
+
+<script>
+function toggleTheme(){
+  var h=document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme')==='light'?'dark':'light');
+  try{localStorage.setItem('hub-theme',h.getAttribute('data-theme'));}catch(e){}
+  document.getElementById('themeBtn').textContent = h.getAttribute('data-theme')==='light'?'☀️':'🌙';
+}
+(function(){try{
+  var s=localStorage.getItem('hub-theme');if(s)document.documentElement.setAttribute('data-theme',s);
+}catch(e){}
+document.getElementById('themeBtn').textContent = document.documentElement.getAttribute('data-theme')==='light'?'☀️':'🌙';
+})();
+</script>
+</body>
+</html>
