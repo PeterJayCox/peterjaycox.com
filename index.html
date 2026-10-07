@@ -8,16 +8,51 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Appearance: three states, default = auto (follows the OS). Click cycles
+   auto -> pin -> the other pin -> auto; Shift-click returns to auto. Pinned
+   choice lives in `hub-theme2`; the legacy `hub-theme` key is discarded. */
+(function(){var d=document.documentElement;
+function sys(){try{return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}catch(e){return 'dark';}}
+function saved(){try{var s=localStorage.getItem('hub-theme2');return (s==='light'||s==='dark')?s:null;}catch(e){return null;}}
+function mode(){return saved()||'auto';}
+function save(m){try{if(m==='auto'){localStorage.removeItem('hub-theme2');}else{localStorage.setItem('hub-theme2',m);}}catch(e){}}
+function label(m){var b=document.querySelector('.theme-toggle');if(!b){return;}
+var t={auto:'Appearance: auto \u2014 follows your system ('+sys()+'). Click to cycle auto \u2192 light \u2192 dark.',
+light:'Appearance: light (pinned). Shift-click to follow your system again.',
+dark:'Appearance: dark (pinned). Shift-click to follow your system again.'}[m];
+if(t){b.setAttribute('title',t);b.setAttribute('aria-label',t);}}
+function apply(){var m=mode();d.setAttribute('data-theme',m==='auto'?sys():m);d.setAttribute('data-theme-mode',m);label(m);}
+/* Cycle visits all three states, always flipping away from what is on screen
+   first: auto -> a pin (opposite of the current look) -> the other pin -> auto. */
+function cycle(ev){var m=mode();
+if(ev&&ev.shiftKey){save('auto');}
+else if(m==='auto'){save(sys()==='dark'?'light':'dark');}
+else if(m===sys()){save('auto');}
+else{save(m==='light'?'dark':'light');}
+apply();}
+function followSystem(){if(!saved()){apply();}}
+try{localStorage.removeItem('hub-theme');}catch(e){}
+window.__hubSysTheme=sys;
+window.__hubTheme={cycle:cycle,apply:apply,mode:mode,setAuto:function(){save('auto');apply();}};
+apply();
+try{var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)');
+if(mq&&mq.addEventListener){mq.addEventListener('change',followSystem);}}catch(e){}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply);}
+})();
+</script>
 <style>
 :root{
   --bg:#F6F4EF;--surface:#FFFFFF;--surface2:#EFEBE3;
   --text:#1D1B16;--muted:#6B665A;--border:#E4DFD3;
-  --cyber:#0096C7;--intel:#C9A227;--church:#2F4D2E;--linkedin:#0A66C2;--cv:#6B665A;
+  --cyber:#0096C7;--intel:#C9A227;--church:#2F4D2E;--linkedin:#0A66C2;--cv:#6B665A;--ai:#6E56CF;
   --radius:16px;
+  --surface-hover:#E6E1D6;--border-light:rgba(0,0,0,0.10);
 }
 [data-theme="dark"]{
   --bg:#191813;--surface:#211F19;--surface2:#2A2821;
   --text:#ECE8DD;--muted:#A39C8D;--border:#3A372E;
+  --surface-hover:#322F27;--border-light:rgba(255,255,255,0.10);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Inter',-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
@@ -31,7 +66,17 @@ body{font-family:'Inter',-apple-system,Segoe UI,sans-serif;background:var(--bg);
 nav{display:flex;gap:22px;font-size:14px;color:var(--muted);}
 nav a{color:var(--muted);text-decoration:none;transition:color .15s;}
 nav a:hover{color:var(--text);}
-.theme-toggle{cursor:pointer;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);background:var(--surface);}
+/* appearance toggle — three states (auto / light / dark). The icon shown is
+   driven by data-theme-mode, set by the head script before first paint; with no
+   script the dark icon is the fallback. */
+.theme-toggle{display:flex;align-items:center;justify-content:center;margin-left:8px;width:34px;height:34px;border-radius:8px;background:var(--surface2);cursor:pointer;border:1px solid var(--border);transition:all .25s;user-select:none;flex-shrink:0;font-size:16px}
+.theme-toggle:hover{background:var(--surface-hover);border-color:var(--border-light)}
+.theme-toggle .tt-auto,.theme-toggle .tt-light{display:none}
+.theme-toggle .tt-dark{display:inline}
+html[data-theme-mode="auto"] .theme-toggle .tt-dark{display:none}
+html[data-theme-mode="auto"] .theme-toggle .tt-auto{display:inline}
+html[data-theme-mode="light"] .theme-toggle .tt-dark{display:none}
+html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
 
 /* hero */
 .hero{text-align:center;padding:64px 0 40px;}
@@ -48,6 +93,19 @@ nav a:hover{color:var(--text);}
 .card.church .bar{background:var(--church);}
 .card.linkedin .bar{background:var(--linkedin);}
 .card.intel .bar{background:var(--intel);}
+.card.ai .bar{background:var(--ai);}
+.card.ai a.go{color:var(--ai);}
+/* full-width card: five cards cannot fill a 12-column grid in equal spans, so the
+   newest sits wide rather than leaving a lone three-column card on a second row. */
+.card.wide{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;}
+.card.wide .wide-inner{display:flex;align-items:center;gap:16px;}
+.card.wide .icon{font-size:26px;margin-bottom:0;}
+.card.wide h2{font-size:18px;margin-bottom:2px;}
+.card.wide p{margin-bottom:0;}
+.card.wide a.go{white-space:nowrap;}
+.card.wide .wide-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.card.wide .wide-inner > div{max-width:620px;}
+.card.wide .tag{margin-top:0;white-space:nowrap;}
 .card .icon{font-size:28px;margin-bottom:14px;display:block;}
 .card h2{font-family:'Source Serif 4',serif;font-weight:600;font-size:22px;margin-bottom:8px;}
 .card p{color:var(--muted);font-size:14px;margin-bottom:18px;}
@@ -73,12 +131,13 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
   <span class="brand"><span class="dot"></span>Peter Cox</span>
   <nav>
     <a href="https://cyber.peterjaycox.com">Cyber</a>
+    <a href="https://ai.peterjaycox.com">AI</a>
     <a href="https://intel.peterjaycox.com">Intel</a>
     <a href="http://church.peterjaycox.com:8042">Church</a>
     <a href="https://www.linkedin.com/in/peter-cox-35b990213/">LinkedIn</a>
     <a href="https://cv.peterjaycox.com">CV</a>
   </nav>
-  <span class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️</span>
+  <div class="theme-toggle" role="button" tabindex="0" aria-label="Appearance" title="Appearance" onclick="window.__hubTheme.cycle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__hubTheme.cycle(event)}"><span class="tt-auto" aria-hidden="true">🌗</span><span class="tt-light" aria-hidden="true">☀️</span><span class="tt-dark" aria-hidden="true">🌙</span></div>
 </div></div>
 
 <div class="wrap">
@@ -119,6 +178,21 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
       <a class="go" href="https://www.linkedin.com/in/peter-cox-35b990213/">View profile →</a>
     </div>
 
+    <div class="card ai wide">
+      <span class="bar"></span>
+      <div class="wide-inner">
+        <span class="icon">🤖</span>
+        <div>
+          <h2>AI Digest</h2>
+          <p>A daily read on artificial intelligence — capability, obligation, and the risk it carries.</p>
+        </div>
+      </div>
+      <div class="wide-actions">
+        <a class="go" href="https://ai.peterjaycox.com">Open the AI digest →</a>
+        <span class="tag">in development</span>
+      </div>
+    </div>
+
     <div class="cvstrip">
       <div class="l">
         <span class="icon">📄</span>
@@ -138,18 +212,5 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
   <div class="note">Church Notes is local-only and unreachable outside the home network.</div>
 </footer>
 
-<script>
-function toggleTheme(){
-  var h=document.documentElement;
-  h.setAttribute('data-theme', h.getAttribute('data-theme')==='light'?'dark':'light');
-  try{localStorage.setItem('hub-theme',h.getAttribute('data-theme'));}catch(e){}
-  document.getElementById('themeBtn').textContent = h.getAttribute('data-theme')==='light'?'☀️':'🌙';
-}
-(function(){try{
-  var s=localStorage.getItem('hub-theme');if(s)document.documentElement.setAttribute('data-theme',s);
-}catch(e){}
-document.getElementById('themeBtn').textContent = document.documentElement.getAttribute('data-theme')==='light'?'☀️':'🌙';
-})();
-</script>
 </body>
 </html>
