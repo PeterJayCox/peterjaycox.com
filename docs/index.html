@@ -95,8 +95,8 @@ html[data-theme-mode="light"] .theme-toggle .tt-light{display:inline}
 .card.intel .bar{background:var(--intel);}
 .card.ai .bar{background:var(--ai);}
 .card.ai a.go{color:var(--ai);}
-/* full-width card: five cards cannot fill a 12-column grid in equal spans, so the
-   newest sits wide rather than leaving a lone three-column card on a second row. */
+/* full-width card: five cards cannot fill a 12-column grid in equal spans, so
+   one sits wide rather than leaving a lone three-column card on a second row. */
 .card.wide{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;}
 .card.wide .wide-inner{display:flex;align-items:center;gap:16px;}
 .card.wide .icon{font-size:26px;margin-bottom:0;}
@@ -162,13 +162,13 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
       <p>Intelligence analysis tradecraft — analytic frameworks, estimative language, and method.</p>
       <a class="go" href="https://intel.peterjaycox.com">Open the wiki →</a>
     </div>
-    <div class="card church">
+    <div class="card ai">
       <span class="bar"></span>
-      <span class="icon">⛪</span>
-      <h2>Church Notes</h2>
-      <p>Sermon notes, Bible study and theology — St James Turramurra &amp; Port Macquarie Baptist.</p>
-      <a class="go" href="https://church.peterjaycox.com/">Open church notes →</a>
-      <span class="tag">published · password-gated</span>
+      <span class="icon">🤖</span>
+      <h2>AI Digest</h2>
+      <p>A daily read on artificial intelligence — capability, obligation, and the risk it carries.</p>
+      <a class="go" href="https://ai.peterjaycox.com">Open the AI digest →</a>
+      <span class="tag">in development</span>
     </div>
     <div class="card linkedin">
       <span class="bar"></span>
@@ -178,18 +178,18 @@ footer .note{font-size:12px;margin-top:6px;opacity:.8;}
       <a class="go" href="https://www.linkedin.com/in/peter-cox-35b990213/">View profile →</a>
     </div>
 
-    <div class="card ai wide">
+    <div class="card church wide">
       <span class="bar"></span>
       <div class="wide-inner">
-        <span class="icon">🤖</span>
+        <span class="icon">⛪</span>
         <div>
-          <h2>AI Digest</h2>
-          <p>A daily read on artificial intelligence — capability, obligation, and the risk it carries.</p>
+          <h2>Church Notes</h2>
+          <p>Sermon notes, Bible study and theology — St James Turramurra &amp; Port Macquarie Baptist.</p>
         </div>
       </div>
       <div class="wide-actions">
-        <a class="go" href="https://ai.peterjaycox.com">Open the AI digest →</a>
-        <span class="tag">in development</span>
+        <a class="go" href="https://church.peterjaycox.com/">Open church notes →</a>
+        <span class="tag">published · password-gated</span>
       </div>
     </div>
 
